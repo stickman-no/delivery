@@ -24,7 +24,6 @@ services:
     rootDirectory: frontend
     buildCommand: npm run build
     publishDir: dist
-    plan: free
 
 databases:
   # PostgreSQL 雲端資料庫配置
