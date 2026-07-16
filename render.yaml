@@ -18,8 +18,9 @@ services:
         value: 1440
 
   # 前端 React Static Site 部署配置
-  - type: static
+  - type: web
     name: delivery-frontend
+    env: static
     rootDir: frontend
     buildCommand: npm run build
     staticPublishPath: dist
