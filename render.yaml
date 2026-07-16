@@ -3,7 +3,7 @@ services:
   - type: web
     name: delivery-backend
     env: python
-    rootDirectory: backend
+    rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
     plan: free
@@ -18,12 +18,11 @@ services:
         value: 1440
 
   # 前端 React Static Site 部署配置
-  - type: web
+  - type: static
     name: delivery-frontend
-    env: static
-    rootDirectory: frontend
+    rootDir: frontend
     buildCommand: npm run build
-    publishDir: dist
+    staticPublishPath: dist
 
 databases:
   # PostgreSQL 雲端資料庫配置
