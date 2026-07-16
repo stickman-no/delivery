@@ -24,6 +24,12 @@ services:
     rootDir: frontend
     buildCommand: npm run build
     staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: delivery-backend
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
 
 databases:
   # PostgreSQL 雲端資料庫配置
